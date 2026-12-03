@@ -7,7 +7,7 @@ Verwaltungs-App für AI-Messen, -Konferenzen und -Veranstaltungen in Deutschland
 ## Deployment-Status
 
 - **GitHub → Vercel ist gekoppelt:** Jeder Push auf `main` deployt automatisch nach https://ai-messe-guide.vercel.app (Projekt `ai-messe-guide`, statische Site, `vercel.json` mit Security-Headern).
-- **Cloud-Modus ist LIVE (seit 26.11.2026):** Der Vercel-Build erzeugt `js/config.js` aus den Projekt-Umgebungsvariablen `SUPABASE_URL`/`SUPABASE_ANON_KEY` (`scripts/make-config.js`) – Login, MFA und Sync funktionieren damit auch auf der veröffentlichten Seite. Der anon-Key ist der öffentliche Client-Key; Sicherheit erzwingen die RLS-Policies.
+- **Supabase ist derzeit getrennt (seit 01.12.2026):** App und Live-Site laufen im Lokalmodus; ein neues Supabase-Konto ist geplant. Wiederanbindung: Projekt anlegen (EU-Region) → `supabase/schema.sql` ausführen → Keys lokal in `js/config.js` und/oder als Vercel-Umgebungsvariablen `SUPABASE_URL`/`SUPABASE_ANON_KEY` setzen – der Build erzeugt `js/config.js` dann automatisch (`scripts/make-config.js`). Der anon-Key ist der öffentliche Client-Key; Sicherheit erzwingen die RLS-Policies.
 - **Eigenes Supabase aufsetzen:** Projekt anlegen (EU-Region) → `supabase/schema.sql` im SQL-Editor ausführen → MFA (TOTP) aktivieren → URL + anon-Key lokal in `js/config.js` (Vorlage `js/config.example.js`; Datei ist gitignored) bzw. als Vercel-Env-Variablen setzen.
 - **⚠️ Rechtliches:** Impressum (`rechtliches.html`) und Verantwortlicher (`datenschutz.html`) enthalten aktuell **Mustermann-Beispieldaten** – vor ernsthaftem öffentlichen Betrieb durch echte Angaben ersetzen (gelbe Hinweiskästen markieren die Stellen).
 

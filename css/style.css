@@ -460,3 +460,15 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   #main { height: auto; padding: 20px 16px 40px; }
   .form-reihe, .kpi-reihe { grid-template-columns: 1fr; }
 }
+
+/* ---------- To-do-Register ---------- */
+.todo-filter { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.todo-zeile { margin-bottom: 10px; padding: 14px 16px; }
+.todo-kopf { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.todo-titel { font-size: 15px; }
+.todo-fertig .todo-titel { text-decoration: line-through; opacity: .6; }
+.todo-status { font: inherit; font-size: 12.5px; background: var(--panel, rgba(255,255,255,.04)); color: var(--text); border: 1px solid var(--rand, rgba(255,255,255,.14)); border-radius: 7px; padding: 4px 6px; }
+.todo-notiz { margin: 8px 0 0; font-size: 13.5px; color: var(--text-dim, #94a3b8); line-height: 1.5; white-space: pre-wrap; }
+.todo-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 12.5px; color: var(--text-dim, #94a3b8); align-items: center; }
+.todo-ueberfaellig { color: var(--gefahr, #f87171); font-weight: 600; }
+.todo-aktionen { margin-left: auto; display: flex; gap: 6px; }

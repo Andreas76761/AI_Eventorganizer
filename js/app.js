@@ -1,4 +1,4 @@
-// AI Messe Guide 2026 – App-Logik
+﻿// AI Messe Guide 2026 – App-Logik
 // Architektur: Seed-Daten (data.js) + Zustand in LocalStorage (aimg2026_*),
 // Dateien/Bilder in IndexedDB (db.js). Reines Frontend, kein Server nötig.
 
@@ -33,25 +33,49 @@ function defaultState() {
     trends: {},        // evId -> [{id, titel, relevanz(1-5), beschreibung}]
     nuggets: {},       // evId -> [{id, text, quelle}]
     aufgaben: {},      // evId -> [{id, text, wer(userId), erledigt}]
-    posts: {}          // evId -> {vor, waehrend, nach} – manuell angepasste LinkedIn-Texte
+    posts: {},         // evId -> {vor, waehrend, nach} – manuell angepasste LinkedIn-Texte
+    todos: []          // [{id, titel, notiz, status(offen|inarbeit|erledigt), faellig, angelegt, erledigtAm, quelle(system|eigen)}]
   };
 }
 
-let S = loadState();
+
+// Offene Betriebs-Aufgaben der App als vorbelegte To-dos (idempotent über feste IDs;
+// Status/Änderungen des Nutzers bleiben erhalten, Gelöschtes kommt nicht wieder).
+const SYSTEM_TODOS = [
+  { id: "td_sys_impressum", titel: "Impressum & Datenschutz: Mustermann-Platzhalter ersetzen", notiz: "rechtliches.html und datenschutz.html – die gelben Hinweiskästen markieren die Stellen. Wichtig, solange die Seite öffentlich erreichbar ist.", status: "offen", faellig: null, angelegt: "2026-07-06", erledigtAm: null, quelle: "system" },
+  { id: "td_sys_supabase_neu", titel: "Neues Supabase-Konto anlegen und App wieder anbinden", notiz: "Projekt anlegen (EU-Region) → supabase/schema.sql im SQL-Editor ausführen → URL + anon-Key lokal in js/config.js (Vorlage js/config.example.js) und/oder als Vercel-Umgebungsvariablen SUPABASE_URL / SUPABASE_ANON_KEY setzen.", status: "offen", faellig: null, angelegt: "2026-12-01", erledigtAm: null, quelle: "system" },
+  { id: "td_sys_trennung", titel: "Supabase-Anbindung getrennt (altes Projekt ai_organizer)", notiz: "Vercel-Umgebungsvariablen entfernt, lokale config.js deaktiviert (Backup: js/config.alt-bzpdhiesvjbyzitrbvmz.js.bak). App und Live-Site laufen im Lokalmodus.", status: "erledigt", faellig: null, angelegt: "2026-12-01", erledigtAm: "2026-12-01", quelle: "system" },
+  { id: "td_sys_status", titel: "Teilnahme-Status der Archiv-Verknüpfungen prüfen", notiz: "Insight Radar → Event-Auswahl: Zeigen die Archiv-Karten (WAD, 1E9, AIDAQ → ev_bdai26 usw.) deinen richtigen Status?", status: "offen", faellig: null, angelegt: "2026-11-26", erledigtAm: null, quelle: "system" },
+  { id: "td_sys_preise27", titel: "2027er-Preise nachtragen: NUEdigital und AIDAQ", notiz: "Ticketshops waren am 26.11.2026 noch zu; Bits & Pretzels 2027 ist bereits erfasst (ab 270 €).", status: "offen", faellig: "2027-03-31", angelegt: "2026-11-26", erledigtAm: null, quelle: "system" },
+  { id: "td_sys_altprojekt", titel: "Altes Supabase-Projekt prüfen/aufräumen", notiz: "Das Projekt ai_organizer enthält auch Tabellen anderer Apps (catalog_*, finer_*, steuer_*) mit offenen Security-Hinweisen (RLS ohne Policies). Betrifft nicht den Messe Guide, aber die anderen Apps.", status: "offen", faellig: null, angelegt: "2026-11-26", erledigtAm: null, quelle: "system" }
+];
+function seedTodos(s) {
+  if (!Array.isArray(s.todos)) s.todos = [];
+  s.todoGeloescht = s.todoGeloescht || [];
+  SYSTEM_TODOS.forEach(t => {
+    if (!s.todos.some(x => x.id === t.id) && !s.todoGeloescht.includes(t.id)) s.todos.push(JSON.parse(JSON.stringify(t)));
+  });
+}
+
+// Einmalige Übernahme korrigierter Seed-Termine in bestehende gespeicherte Zustände.
+// Überschreibt nur Events mit seed-Flag; eigene Veranstaltungen bleiben unberührt.
 function loadState() {
   try {
     const raw = localStorage.getItem(NS);
     if (raw) {
       const s = Object.assign(defaultState(), JSON.parse(raw));
       migriereSeeds(s);
+      seedTodos(s);
       return s;
     }
   } catch (e) { console.warn("Zustand konnte nicht geladen werden:", e); }
-  return Object.assign(defaultState(), { seedVersion: SEED_VERSION });
+  const s = Object.assign(defaultState(), { seedVersion: SEED_VERSION });
+  seedTodos(s);
+  return s;
 }
 
-// Einmalige Übernahme korrigierter Seed-Termine in bestehende gespeicherte Zustände.
-// Überschreibt nur Events mit seed-Flag; eigene Veranstaltungen bleiben unberührt.
+let S = loadState();
+
 function migriereSeeds(s) {
   if ((s.seedVersion || 1) >= SEED_VERSION) return;
   const bisherigeVersion = s.seedVersion || 1;
@@ -675,6 +699,7 @@ function render() {
     case "community": main.innerHTML = vCommunity(); break;
     case "nachrichten": main.innerHTML = vNachrichten(); break;
     case "posts": main.innerHTML = vPosts(); nachladenPostBilder(); break;
+    case "todo": main.innerHTML = vTodo(); break;
     case "insight":
       main.innerHTML = '<div class="ir" id="ir-wrap"><p class="hinweis" style="padding:20px">Lade Insight Radar …</p></div>';
       ladeRadarModul().then(() => RADAR.init()).catch(e => { const w = document.getElementById("ir-wrap"); if (w) w.innerHTML = '<p class="hinweis" style="padding:20px">Insight Radar konnte nicht geladen werden: ' + esc(e.message) + "</p>"; });
@@ -684,6 +709,7 @@ function render() {
   }
   renderLogin();
   renderDmBadge();
+  renderTodoBadge();
   const verlauf = document.getElementById("dm-verlauf");
   if (verlauf) verlauf.scrollTop = verlauf.scrollHeight;
   if (sucheFokus) {
@@ -1767,6 +1793,148 @@ let dmPartner = null;
 function ungeleseneVon(partnerId) {
   return S.nachrichten.filter(n => n.anId === S.session && n.gelesen !== true && (partnerId ? n.vonId === partnerId : true)).length;
 }
+
+/* ---------------- Ansicht: To-do (offene Aktivitäten mit Status und Datum) ---------------- */
+
+let todoFilter = "offen"; // offen | alle | erledigt
+const TODO_STATUS = { offen: ["Offen", "st-geplant"], inarbeit: ["In Arbeit", "st-angemeldet"], erledigt: ["Erledigt", "st-besucht"] };
+
+function offeneTodosAnzahl() {
+  const eigene = (S.todos || []).filter(t => t.status !== "erledigt").length;
+  const ausEvents = Object.values(S.aufgaben || {}).flat().filter(a => !a.erledigt).length;
+  return eigene + ausEvents;
+}
+
+function renderTodoBadge() {
+  const el = document.getElementById("todo-badge");
+  if (!el) return;
+  const n = offeneTodosAnzahl();
+  el.textContent = n > 0 ? n : "";
+  el.className = n > 0 ? "dm-badge" : "";
+}
+
+function vTodo() {
+  const f = todoFilter;
+  const alle = (S.todos || []).slice();
+  const liste = alle.filter(t => f === "alle" || (f === "erledigt" ? t.status === "erledigt" : t.status !== "erledigt"))
+    .sort((a, b) => {
+      const fertig = (a.status === "erledigt") - (b.status === "erledigt");
+      if (fertig) return fertig;
+      if (a.status === "erledigt") return (b.erledigtAm || "").localeCompare(a.erledigtAm || "");
+      return (a.faellig || "9999").localeCompare(b.faellig || "9999") || (a.angelegt || "").localeCompare(b.angelegt || "");
+    });
+  const offenN = alle.filter(t => t.status !== "erledigt").length;
+  const erledigtN = alle.length - offenN;
+  const h = heute();
+  const zeile = t => {
+    const [label, klasse] = TODO_STATUS[t.status] || TODO_STATUS.offen;
+    const ueberfaellig = t.status !== "erledigt" && t.faellig && t.faellig < h;
+    return `<div class="karte todo-zeile${t.status === "erledigt" ? " todo-fertig" : ""}">
+      <div class="todo-kopf">
+        <select class="todo-status" onchange="A.todoStatus('${t.id}', this.value)" title="Status ändern">
+          ${Object.entries(TODO_STATUS).map(([k, [l]]) => `<option value="${k}" ${t.status === k ? "selected" : ""}>${l}</option>`).join("")}
+        </select>
+        <b class="todo-titel">${esc(t.titel)}</b>
+        <span class="status ${klasse}">${label}</span>
+      </div>
+      ${t.notiz ? `<p class="todo-notiz">${esc(t.notiz)}</p>` : ""}
+      <div class="todo-meta">
+        <span>Angelegt: ${fmtDatum(t.angelegt)}</span>
+        ${t.faellig ? `<span class="${ueberfaellig ? "todo-ueberfaellig" : ""}">Fällig: ${fmtDatum(t.faellig)}${ueberfaellig ? " ⚠ überfällig" : ""}</span>` : ""}
+        ${t.erledigtAm ? `<span>Erledigt: ${fmtDatum(t.erledigtAm)}</span>` : ""}
+        ${t.quelle === "system" ? `<span class="tag">App-Hinweis</span>` : ""}
+        <span class="todo-aktionen">
+          <button class="btn klein" onclick="A.todoFormular('${t.id}')" title="Bearbeiten">${ikon("stift", 13)}</button>
+          <button class="btn klein" onclick="A.todoLoeschen('${t.id}')" title="Löschen">${ikon("loeschen", 13)}</button>
+        </span>
+      </div>
+    </div>`;
+  };
+  const evAufgaben = Object.entries(S.aufgaben || {}).flatMap(([evId, arr]) =>
+    (arr || []).filter(a => !a.erledigt).map(a => ({ evId, ...a }))
+  );
+  return `
+  <div class="kopf">
+    <h1>${ikon("todo", 26)} To-do</h1>
+    <button class="btn primaer" onclick="A.todoFormular()">+ Neues To-do</button>
+  </div>
+  <div class="todo-filter">
+    ${[["offen", `Offen (${offenN})`], ["erledigt", `Erledigt (${erledigtN})`], ["alle", `Alle (${alle.length})`]].map(([k, l]) =>
+      `<button class="btn klein ${f === k ? "primaer" : ""}" onclick="A.todoFilter('${k}')">${l}</button>`).join("")}
+  </div>
+  ${liste.map(zeile).join("") || `<div class="karte"><p class="leer">${f === "erledigt" ? "Noch nichts erledigt." : "Keine offenen To-dos – alles abgearbeitet. 🎉"}</p></div>`}
+  ${evAufgaben.length ? `<div class="kopf" style="margin-top:26px"><h2>${ikon("haken", 18)} Offene Aufgaben aus Veranstaltungen (${evAufgaben.length})</h2></div>
+  ${evAufgaben.map(a => { const e = ev(a.evId); const wer = a.wer ? user(a.wer) : null; return `<div class="karte todo-zeile">
+    <div class="todo-kopf">
+      <input type="checkbox" onchange="A.aufgabeErledigt('${a.evId}','${a.id}')" style="width:18px;height:18px;margin:0" title="Als erledigt markieren">
+      <b class="todo-titel">${esc(a.text)}</b>
+    </div>
+    <div class="todo-meta">
+      ${e ? `<span><a href="#" onclick="A.openEvent('${e.id}','community');return false">${esc(e.kurz || e.name)}</a></span>` : ""}
+      ${wer ? `<span>Zuständig: ${esc(wer.name)}</span>` : ""}
+    </div>
+  </div>`; }).join("")}` : ""}`;
+}
+
+A.todoFilter = function (f) { todoFilter = f; render(); };
+
+A.todoStatus = function (id, status) {
+  const t = (S.todos || []).find(x => x.id === id);
+  if (!t) return;
+  t.status = status;
+  t.erledigtAm = status === "erledigt" ? heute() : null;
+  save(); render();
+};
+
+A.todoFormular = function (id) {
+  const t = id ? (S.todos || []).find(x => x.id === id) : null;
+  openModal(t ? "To-do bearbeiten" : "Neues To-do", `
+    <form onsubmit="return A.todoSpeichern(event,'${id || ""}')">
+      <label>Titel<input name="titel" required maxlength="140" value="${esc(t?.titel || "")}" placeholder="Was ist zu tun?"></label>
+      <label>Notiz<textarea name="notiz" rows="3" placeholder="Details, Links, nächste Schritte …">${esc(t?.notiz || "")}</textarea></label>
+      <div class="formzeile">
+        <label>Status<select name="status">${Object.entries(TODO_STATUS).map(([k, [l]]) => `<option value="${k}" ${(t?.status || "offen") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+        <label>Fällig am<input type="date" name="faellig" value="${esc(t?.faellig || "")}"></label>
+      </div>
+      <div class="knopf-reihe">
+        <button type="submit" class="btn primaer">Speichern</button>
+        <button type="button" class="btn" onclick="closeModal()">Abbrechen</button>
+      </div>
+    </form>`);
+};
+
+A.todoSpeichern = function (evt, id) {
+  evt.preventDefault();
+  const fd = new FormData(evt.target);
+  const status = fd.get("status") || "offen";
+  if (id) {
+    const t = (S.todos || []).find(x => x.id === id);
+    if (t) {
+      t.titel = String(fd.get("titel") || "").trim();
+      t.notiz = String(fd.get("notiz") || "").trim();
+      t.faellig = fd.get("faellig") || null;
+      if (t.status !== status) t.erledigtAm = status === "erledigt" ? heute() : null;
+      t.status = status;
+    }
+  } else {
+    S.todos.push({
+      id: uid(), titel: String(fd.get("titel") || "").trim(), notiz: String(fd.get("notiz") || "").trim(),
+      status, faellig: fd.get("faellig") || null, angelegt: heute(),
+      erledigtAm: status === "erledigt" ? heute() : null, quelle: "eigen"
+    });
+  }
+  save(); closeModal(); render();
+  return false;
+};
+
+A.todoLoeschen = function (id) {
+  const t = (S.todos || []).find(x => x.id === id);
+  if (!t) return;
+  if (!confirm(`To-do „${t.titel}“ löschen?`)) return;
+  S.todos = S.todos.filter(x => x.id !== id);
+  if (t.quelle === "system") { S.todoGeloescht = S.todoGeloescht || []; S.todoGeloescht.push(t.id); }
+  save(); render();
+};
 
 function renderDmBadge() {
   const el = document.getElementById("dm-badge");

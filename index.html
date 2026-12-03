@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#0b0e17">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=37">
   <link rel="stylesheet" href="css/radar.css?v=31">
   <link rel="stylesheet" href="css/theme-neon.css" id="theme-css">
   <script>
@@ -34,6 +34,7 @@
     <div class="navlink" data-view="nachrichten" data-ico="nachrichten">Nachrichten<span id="dm-badge"></span></div>
     <div class="navlink" data-view="posts" data-ico="posts">Posts</div>
     <div class="navlink" data-view="insight" data-ico="radar">Insight Radar</div>
+    <div class="navlink" data-view="todo" data-ico="todo">To-do<span id="todo-badge"></span></div>
     <div id="login-bereich" class="login-bereich"></div>
     <div class="theme-leiste">
       <button class="theme-knopf" data-theme="neon" data-ico="theme-neon" onclick="A.theme('neon')" title="Design: Neon Deep"></button>
@@ -54,13 +55,13 @@
   <!-- defer: Seite rendert, ohne auf die Skripte zu warten; Reihenfolge bleibt erhalten.
        radar.js (Insight Radar) wird erst beim Öffnen des Registers nachgeladen (app.js). -->
   <script defer src="js/config.js?v=20" onerror="console.info('Kein config.js – lokaler Modus.')"></script>
-  <script defer src="js/icons.js?v=34"></script>
+  <script defer src="js/icons.js?v=37"></script>
   <script defer src="js/data.js?v=34"></script>
   <script defer src="js/karte.js?v=20"></script>
   <script defer src="js/auswahl.js?v=23"></script>
   <script defer src="js/db.js?v=28"></script>
   <script defer src="js/cloud.js?v=32"></script>
-  <script defer src="js/app.js?v=36"></script>
+  <script defer src="js/app.js?v=38"></script>
   <script>
     // PWA: Service Worker registrieren (Offline-Betrieb, "Zum Startbildschirm hinzufügen")
     if ("serviceWorker" in navigator) {
