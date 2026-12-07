@@ -46,14 +46,23 @@ const SYSTEM_TODOS = [
   { id: "td_sys_supabase_neu", titel: "Neues Supabase-Konto anlegen und App wieder anbinden", notiz: "Projekt anlegen (EU-Region) → supabase/schema.sql im SQL-Editor ausführen → URL + anon-Key lokal in js/config.js (Vorlage js/config.example.js) und/oder als Vercel-Umgebungsvariablen SUPABASE_URL / SUPABASE_ANON_KEY setzen.", status: "offen", faellig: null, angelegt: "2026-12-01", erledigtAm: null, quelle: "system" },
   { id: "td_sys_trennung", titel: "Supabase-Anbindung getrennt (altes Projekt ai_organizer)", notiz: "Vercel-Umgebungsvariablen entfernt, lokale config.js deaktiviert (Backup: js/config.alt-bzpdhiesvjbyzitrbvmz.js.bak). App und Live-Site laufen im Lokalmodus.", status: "erledigt", faellig: null, angelegt: "2026-12-01", erledigtAm: "2026-12-01", quelle: "system" },
   { id: "td_sys_status", titel: "Teilnahme-Status der Archiv-Verknüpfungen prüfen", notiz: "Insight Radar → Event-Auswahl: Zeigen die Archiv-Karten (WAD, 1E9, AIDAQ → ev_bdai26 usw.) deinen richtigen Status?", status: "offen", faellig: null, angelegt: "2026-11-26", erledigtAm: null, quelle: "system" },
-  { id: "td_sys_preise27", titel: "2027er-Preise nachtragen: NUEdigital und AIDAQ", notiz: "Ticketshops waren am 26.11.2026 noch zu; Bits & Pretzels 2027 ist bereits erfasst (ab 270 €).", status: "offen", faellig: "2027-03-31", angelegt: "2026-11-26", erledigtAm: null, quelle: "system" },
+  { id: "td_sys_preise27", version: 2, titel: "2027er-Preis nachtragen: AIDAQ (Bitkom)", notiz: "Termin steht (21.–22.09.2027, bcc Berlin), Ticketpreise waren am 07.12.2026 noch nicht veröffentlicht. Alle übrigen 2027er-Preise sind erfasst (u. a. data:unplugged ab 599 €, Rise of AI ab 899 €, 1E9 ab 119 €, B&P ab 270 €).", status: "offen", faellig: "2027-03-31", angelegt: "2026-11-26", erledigtAm: null, quelle: "system" },
+  { id: "td_sys_fruehbucher27", titel: "Frühbucher-Fristen 31.12.2026 nutzen: Rise of AI + 1E9 2027", notiz: "Rise of AI 2027 (12.05., Berlin): Premium Pass 1.249 € statt 1.499 € (zzgl. USt) nur bis 31.12.2026. 1E9 Festival der Zukunft 2027 (01.–04.07., München): Super Early Bird bis 31.12.2026 – ab 01.01.2027 regulär 119 €, AI Business 399 €. Entscheidung Teilnahme ja/nein vorher in der Auswahlliste treffen.", status: "offen", faellig: "2026-12-31", angelegt: "2026-12-07", erledigtAm: null, quelle: "system" },
   { id: "td_sys_altprojekt", titel: "Altes Supabase-Projekt prüfen/aufräumen", notiz: "Das Projekt ai_organizer enthält auch Tabellen anderer Apps (catalog_*, finer_*, steuer_*) mit offenen Security-Hinweisen (RLS ohne Policies). Betrifft nicht den Messe Guide, aber die anderen Apps.", status: "offen", faellig: null, angelegt: "2026-11-26", erledigtAm: null, quelle: "system" }
 ];
 function seedTodos(s) {
   if (!Array.isArray(s.todos)) s.todos = [];
   s.todoGeloescht = s.todoGeloescht || [];
   SYSTEM_TODOS.forEach(t => {
-    if (!s.todos.some(x => x.id === t.id) && !s.todoGeloescht.includes(t.id)) s.todos.push(JSON.parse(JSON.stringify(t)));
+    const vorhanden = s.todos.find(x => x.id === t.id);
+    if (!vorhanden) {
+      if (!s.todoGeloescht.includes(t.id)) s.todos.push(JSON.parse(JSON.stringify(t)));
+      return;
+    }
+    // Neuere Fassung eines App-Hinweises übernehmen – Status und Fälligkeit des Nutzers bleiben unangetastet
+    if ((t.version || 1) > (vorhanden.version || 1) && vorhanden.quelle === "system") {
+      vorhanden.titel = t.titel; vorhanden.notiz = t.notiz; vorhanden.version = t.version;
+    }
   });
 }
 

@@ -1,7 +1,14 @@
-# Release-Notes · AI Messe Guide
+﻿# Release-Notes · AI Messe Guide
+
+## Daten-Update · 7. Dezember 2026 (Seed v9)
+
+- **2027er-Preise ergänzt:** data:unplugged 2027 ab 599 € zzgl. USt (Festival Pass; Hotel-, Violet- und Gruppen-Pass als Staffel), Rise of AI 2027 ab 899 € (Premium Pass Early Bird 1.249 € statt 1.499 €, Ort jetzt Logenhaus Berlin), 1E9 Festival der Zukunft 2027 ab 119 € (AI Business 399 €, Studierende 39 €; Super Early Bird bis 31.12.)
+- **AIDAQ 2027 bestätigt:** 21.–22.09.2027, bcc Berlin – Ticketpreise noch nicht veröffentlicht
+- **To-do „Frühbucher-Fristen 31.12.2026"** (Rise of AI, 1E9) automatisch angelegt; das Preis-To-do nennt jetzt nur noch AIDAQ. App-Hinweise im To-do-Register werden bei neuen Fassungen aktualisiert, ohne deinen Status anzutasten
 
 ## Version 1.2 · 26. November 2026
 
+- **Register „To-do":** neue Sidebar-Ansicht mit Zähler-Badge – alle offenen Aktivitäten und To-dos mit Status (Offen/In Arbeit/Erledigt), Fällig-, Angelegt- und Erledigt-Datum, Überfällig-Warnung, Filter und eigenem Anlegen/Bearbeiten/Löschen. Vorbefüllt mit den offenen Betriebs-Aufgaben der App (u. a. Impressum-Platzhalter, Supabase-Neuanbindung, 2027er-Preise); offene Aufgaben aus Veranstaltungen erscheinen automatisch mit. Hinweis: Die Supabase-Anbindung wurde am 01.12. getrennt (altes Projekt) – App und Live-Site laufen im Lokalmodus, bis ein neues Konto angebunden ist
 - **Transkript-Verzeichnis im AIW-Archiv:** neuer Bereich „Transkripte" zeigt alle 125 Mitschnitt-Programmpunkte der AI Week Frankfurt 2026 (115 davon offline lesbar) als Liste – filterbar nach **Thema** (Makrotrend aus dem Insight Radar, Zuordnung über den Sessiontitel), **Kategorie** (Keynote/Panel/Fireside …) und Tag, sortierbar nach Zeit/Thema/Kategorie/Titel; 📖-Lesen, Online-Link und Volltextsuche inklusive. Ein im Archiv fehlender Talk („Evaluation for Hypothesis Validation", 29.10.) wurde nachgetragen
 - **Veranstaltungs-Übersicht nach Jahren:** Eventkarten sind jetzt unter Jahres-Überschriften (2026/2027 …) gruppiert, und jede Karte verlinkt die Veranstalter-Website (🔗, öffnet im neuen Tab)
 - **Insight Radar für die großen Events:** Trend-Radare jetzt auch für den **WeAreDevelopers World Congress 2026** (234 Sessions · 225 Signale · 7 Makro-/26 Mikrotrends) und das **1E9 Festival der Zukunft 2026** (272 Programmpunkte · 219 Signale · 5 Makro-/18 Mikrotrends) – mit allen Radar-Features (SVG-Radar mit Zoom, Trendkarten, Alle-Trends-Tabelle, Suche, Sessions & Firmen, Methodenblatt). Datengrundlage sind die veröffentlichten Programme (keine Transkripte) – das Methodenblatt deklariert das transparent; Generator: `scripts/radar-generator.py` (wiederverwendbar für 2027-Ausgaben). Die kleineren Events haben nur Kurz-Archive und geben noch kein Radar her

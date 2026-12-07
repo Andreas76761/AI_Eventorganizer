@@ -1,6 +1,6 @@
-# AI Messe Guide – Benutzerhandbuch
+﻿# AI Messe Guide – Benutzerhandbuch
 
-Version 1.2 · Stand: 26. November 2026 · Live: https://ai-messe-guide.vercel.app
+Version 1.2 · Stand: 7. Dezember 2026 · Live: https://ai-messe-guide.vercel.app
 
 Der AI Messe Guide verwaltet deine AI-Messen, -Konferenzen und -Veranstaltungen: vom Entdecken über Anmeldung, Reise- und Kostenplanung bis zu Community, Nachrichten und Materialien. Dieses Handbuch führt durch alle Funktionen.
 
@@ -174,6 +174,16 @@ Das Register **Insight Radar** zeigt, welche Themen auf einer Veranstaltung wirk
 - **Hinzufügen:** per Datei-Upload (mehrere auf einmal; Fotos werden automatisch verkleinert), per **Zwischenablage** (Button „Aus Zwischenablage einfügen“ oder einfach **Strg+V** im Projektbereich – Bilder und Text) oder als reiner Notiz-/Texteintrag
 - **Jeder Eintrag speichert:** Datum/Uhrzeit, **Erfasser** (vorbelegt mit deinem Namen), **Label** und deine **Notiz**; Einträge lassen sich bearbeiten, herunterladen und löschen, die Suche filtert auch den Projektbereich
 - Projekte sind strikt getrennt: 1E9 2026 hat eine andere Ablage als 1E9 2025 oder Bits & Pretzels 2026
+
+## 8d. To-do (offene Aktivitäten)
+
+Das Register **To-do** sammelt alles, was noch zu erledigen ist – der Zähler in der Navigation zeigt die Zahl der offenen Punkte.
+
+- **Jedes To-do hat einen Status** (Offen / In Arbeit / Erledigt), umschaltbar direkt in der Liste, dazu **Anlege-, Fällig- und Erledigt-Datum**. Überfällige Punkte werden rot markiert; offene To-dos sind nach Fälligkeit sortiert.
+- **Eigene To-dos** legst du über „+ Neues To-do" an (Titel, Notiz, Status, Fälligkeit) und kannst sie jederzeit bearbeiten oder löschen.
+- **App-Hinweise:** Die App trägt offene Betriebsaufgaben selbst ein (z. B. Impressum ausfüllen, Supabase neu anbinden, Frühbucher-Fristen, fehlende Ticketpreise) – erkennbar am Etikett „App-Hinweis". Aktualisiert die App einen Hinweis, bleiben dein Status und deine Fälligkeit erhalten; gelöschte Hinweise kommen nicht wieder.
+- **Aufgaben aus Veranstaltungen** (Team-Aufgabenlisten, siehe 7b) erscheinen unten automatisch mit – abhakbar, mit Sprung zur Veranstaltung.
+- Filter **Offen / Erledigt / Alle** oben in der Liste.
 
 ## 9. Konto, Datenschutz & Sicherheit
 
