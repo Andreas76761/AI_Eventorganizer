@@ -1,5 +1,16 @@
 ﻿# Release-Notes · AI Messe Guide
 
+## Daten-Update · 9. Dezember 2026 (Seed v10)
+
+- **Termin-Korrektur:** Accelerate Tomorrow AI Summit 2027 findet am **15.–16. Juni** im Estrel Berlin statt (nicht im Juli) – ab 249 € laut Eventportal
+- **Jetzt bestätigt:** DLD Munich 2027 (14.–16.01., Teilnahme nur nach Bewerbung) und re:publica 2027 (10.–12.05., STATION Berlin, 20. Ausgabe – Standard 359 €, ermäßigt 119 €, Premium 1.199 €)
+- **Preise & Orte 2027:** OMR Festival ab 539 € (Early Bird nur bis 09.12., danach 649 €; Hotel-Pass 1.099–1.399 €, Black Pass 1.999 €) · KI-X ist die Ausgabe **„für Kommunikation"** (02.–03.03., Quadriga Forum, 1.190 €) · AI:CAN im Van der Valk Hotel Berlin Brandenburg (Blankenfelde-Mahlow) · DIKITALE auf der Messe Düsseldorf · data:unplugged in der MCC Halle Münsterland
+- **Neu:** KI-X Compliance 2027 (20.–21.04.) und KI-X HR Convention 2027 (05.–06.10.) – Termine laut Eventkalender, als unbestätigt markiert
+- **Auswahlliste vollständig:** alle 2027er-Events stehen jetzt zur Teilnahme-Entscheidung bereit (18 statt 9 Kandidaten)
+- **Archive:** AI@HPI 2026 mit Motto „Designing the Human–AI Economy" und Rednern (Jarzombek, Yogeshwar, Heftberger u. a.), MLcon Berlin 2026 mit Veranstaltungsort, KI-X HR 2026 als abgeschlossen
+- **To-do:** „OMR Early Bird bis 09.12." automatisch angelegt
+- AI Week Frankfurt 2027 und AIDAQ-Preise sind weiterhin nicht angekündigt
+
 ## Daten-Update · 7. Dezember 2026 (Seed v9)
 
 - **2027er-Preise ergänzt:** data:unplugged 2027 ab 599 € zzgl. USt (Festival Pass; Hotel-, Violet- und Gruppen-Pass als Staffel), Rise of AI 2027 ab 899 € (Premium Pass Early Bird 1.249 € statt 1.499 €, Ort jetzt Logenhaus Berlin), 1E9 Festival der Zukunft 2027 ab 119 € (AI Business 399 €, Studierende 39 €; Super Early Bird bis 31.12.)
